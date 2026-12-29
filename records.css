@@ -1,0 +1,89 @@
+/* Sources. A contact strip of 1973 pictures, each set beside the film's own shot. */
+.cf-records{padding-block:clamp(70px,7.2vw,108px) clamp(36px,4vw,56px);border-top:1px solid var(--line)}
+.cr-top{display:grid;gap:18px;margin-bottom:clamp(28px,3.2vw,44px)}
+.cr-dek{max-width:34em;color:var(--muted);text-wrap:pretty}
+
+/* Strip. One band of film on a wide screen, two short ones on a phone. */
+.cr-strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));row-gap:6px;scroll-margin-top:28px}
+.cr-pick{position:relative;padding:9px 4px 11px;background:#0f151e;color:var(--muted);font:500 14px/1.3 var(--sans);text-align:left;transition:color .2s}
+.cr-win{position:relative;display:block;margin-bottom:9px}
+.cr-win img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:var(--at,50%) 50%;opacity:.6;transition:opacity .3s}
+.cr-pick:hover,.cr-pick[aria-selected=true]{color:var(--paper)}
+.cr-pick:hover img{opacity:.88}
+.cr-pick[aria-selected=true]{z-index:1}
+.cr-pick[aria-selected=true] img{opacity:1}
+.cr-pick:focus-visible{z-index:2;outline-offset:-2px}
+
+/* The editor's mark. A grease pencil loop, drawn round the chosen frame. */
+.cr-loop{position:absolute;inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px);overflow:visible;fill:none;stroke:var(--amber);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1 1.2;stroke-dashoffset:1.1;pointer-events:none}
+.cr-pick[aria-selected=true] .cr-loop{stroke-dashoffset:0;transition:stroke-dashoffset .6s var(--ease)}
+.cr-pick:nth-child(even) .cr-loop{transform:scaleX(-1)}
+.cr-pick:nth-child(3n) .cr-loop{transform:scaleY(-1) rotate(.8deg)}
+
+/* Pair. The real picture is a small print with a white edge. Ours runs wide, without one. */
+.cr-pairs{position:relative;margin-top:clamp(24px,2.8vw,36px)}
+.cr-step{position:absolute;z-index:1;top:0;right:0;display:flex;align-items:center;gap:6px;color:var(--muted);font:400 13px/1 var(--mono)}
+.cr-step span{min-width:6ch;text-align:center}
+.cr-step .round{color:var(--paper)}
+.cr-pair{animation:cr-in .4s var(--ease)}
+@keyframes cr-in{from{opacity:0}}
+.cr-pair h3{display:flex;align-items:center;min-height:44px;margin-bottom:16px;padding-right:158px;font:400 clamp(26px,2.4vw,38px)/1.1 var(--serif);letter-spacing:-.035em}
+.cr-pair figure{margin:0}
+.cr-pair img{width:100%;height:auto;background:#0f151e}
+.cr-pair figcaption{font:400 15px/1.45 var(--sans);text-wrap:pretty}
+.cr-then{display:grid;grid-template-columns:min(52%,300px) minmax(0,1fr);gap:16px;align-items:end}
+.cr-then img{border:clamp(4px,.5vw,6px) solid #e9e5da}
+.cr-pair .cr-now{position:relative;margin-top:20px}
+.cr-now img{aspect-ratio:16/9;object-fit:cover;transition:filter .24s}
+.cr-now figcaption{padding-top:14px}
+.cr-mark{margin-bottom:5px;color:var(--muted);font:400 13px/1.4 var(--mono)}
+.cr-mark b{margin-right:.5em;color:var(--paper);font-weight:500}
+.cr-by{margin-top:5px;color:var(--muted);font-size:14px}
+.cr-now .pill{margin-top:14px}
+/* The whole frame plays the shot, not only the button. */
+.cr-now .pill::after{content:"";position:absolute;inset:0 0 auto;aspect-ratio:16/9}
+.cr-now:has(.pill:hover) img{filter:brightness(1.12)}
+
+.cr-credit{max-width:84ch;margin:clamp(26px,3vw,40px) 0 30px;color:var(--muted);font-size:15px;line-height:1.58;text-wrap:pretty}
+
+/* Acknowledgments */
+@font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:400;font-display:swap;src:url(assets/noto-serif-sc-credit.woff2) format("woff2");unicode-range:U+65E5,U+9010}
+.cr-more{border-top:1px solid var(--line)}
+.cr-more summary{display:flex;align-items:center;justify-content:space-between;gap:15px;padding-block:21px;font:500 1.1rem/1.3 var(--sans);list-style:none;cursor:pointer}
+.cr-more summary::-webkit-details-marker{display:none}
+.cr-more summary::after{content:"+";color:var(--amber);font:400 1.35rem/1 var(--mono)}
+.cr-more[open] summary::after{content:"−"}
+.cr-more>div{display:grid;gap:24px 5%;padding:10px 0 36px}
+.cr-more h3{margin:0 0 8px;font:530 1.08rem/1.4 var(--sans)}
+.cr-more p{max-width:62ch;color:#b8c3d0;font:400 1rem/1.63 var(--sans)}
+.cr-more p+p{margin-top:.8em}
+.cr-id{white-space:nowrap}
+.cr-more a{color:#ecedef;text-decoration-color:#acb8c888;text-underline-offset:.22em}
+.cr-more a:hover{color:var(--amber)}
+.cr-inspired{grid-column:1/-1}
+.cr-inspired [lang]{font-family:"Songti SC","Noto Serif CJK SC","Noto Serif SC",serif}
+.cr-name{white-space:nowrap}
+
+@media(min-width:861px){
+ .cr-top{grid-template-columns:1.1fr 1fr;gap:6%;align-items:end}
+ .cr-step{display:none}
+ /* Title above the print, both pictures on one baseline, captions level beneath them. */
+ .cr-pair{display:grid;grid-template:auto 1fr auto/minmax(0,4fr) minmax(0,9fr);column-gap:clamp(22px,2.6vw,34px)}
+ .cr-pair h3{display:block;min-height:0;margin:0;padding:0 0 20px;text-wrap:balance}
+ .cr-then,.cr-now{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;gap:0;align-items:start}
+ .cr-then{grid-area:2/1/4/2}
+ .cr-pair .cr-now{grid-area:1/2/4/3;margin:0}
+ .cr-pair img{align-self:end}
+ .cr-now img{grid-row:1/3}
+ .cr-pair figcaption{padding-top:14px;font-size:16px}
+ .cr-now figcaption{grid-row:3;display:flex;align-items:flex-start;justify-content:space-between;gap:24px}
+ .cr-now .pill{margin:0;flex:none}
+ .cr-more>div{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+ .cr-strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .cr-pick{padding:8px 4px 9px;font-size:13px}
+ .cr-win{margin-bottom:7px}
+ .cr-loop{stroke-width:2.8}
+}
+@media(prefers-reduced-motion:reduce){.cr-pair{animation:none}}

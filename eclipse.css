@@ -1,0 +1,101 @@
+/* Baily's beads. The film frame on the left, a drawing of what it shows on the right.
+   Loads in place of eclipse.css. Tokens, .wrap, .kicker, .livery and .round come from style.css. */
+
+#eclipse{padding-top:clamp(46px,4.8vw,66px)}
+
+/* The film column gives way to short screens, so the whole piece stays on one laptop page. */
+.lu{display:grid;grid-template-columns:60% minmax(0,1fr);grid-template-columns:clamp(440px,calc((100svh - 372px)*16/9),60%) minmax(0,1fr);column-gap:clamp(28px,3.4vw,44px)}
+.lu h2{margin-top:14px;font-size:clamp(40px,min(4.2vw,6.6svh),56px);letter-spacing:-.036em}
+.lu-lede{align-self:end;max-width:48ch;color:#c3ccd8;font-size:16px;line-height:1.55;text-wrap:pretty}
+.lu-film,.lu-plate{min-width:0;margin:0}
+.lu-film,.lu-side{padding-top:26px}
+
+/* Film. A hard-edged frame with nothing drawn over it. */
+.lu-frame{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#05070b}
+.lu-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lu.is-live video{pointer-events:none}
+.lu.is-live [data-drag]{cursor:ew-resize;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+
+.lu figcaption{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:40px;color:var(--muted);font-size:13px;line-height:1.4}
+.lu figcaption b{margin-right:.45em;color:var(--paper);font-weight:500}
+.lu-from{position:relative;display:inline-flex;align-items:center;gap:8px;color:var(--paper);font-weight:500;white-space:nowrap;transition:color .2s}
+.lu-from::after{content:"";position:absolute;inset:-13px -10px}
+.lu-from svg{width:11px;height:11px;fill:currentColor}
+.lu-from time{margin-left:.2em;font:400 12px/1 var(--mono)}
+.lu-from:hover{color:var(--amber)}
+
+/* Diagram. No frame: the glow and the ground both fade into the page. */
+.lu-side{display:flex;flex-direction:column;min-width:0}
+.lu-plate{display:flex;flex:1;flex-direction:column}
+.lu-land{position:relative;flex:1;min-height:180px}
+.lu-land canvas{position:absolute;inset:0;width:100%;height:100%}
+.lu-key{display:inline-flex;align-items:center;gap:8px;color:var(--amber);font:400 12px/1 var(--mono);white-space:nowrap}
+.lu-key::before{content:"";width:22px;border-top:1px dotted}
+
+.lu-marks{transition:opacity .4s,visibility .4s}
+.lu.is-smooth .lu-marks{opacity:0;visibility:hidden}
+.lu-marks button{position:absolute;display:flex;justify-content:center;width:34px;height:44px;margin-left:-17px;padding-top:13px;color:rgb(172 184 200/.64);font:400 11px/1 var(--mono);text-shadow:0 0 2px var(--ink),0 0 5px var(--ink);transition:color .3s}
+.lu-marks button::before{content:"";position:absolute;top:2px;left:50%;height:7px;border-left:1px solid;opacity:.6}
+.lu-marks .is-open{color:var(--amber)}
+.lu-marks button:hover{color:var(--paper)}
+.lu-marks button:focus-visible{outline-offset:-3px}
+
+.lu-status{min-height:1.25em;margin-top:6px;font:400 clamp(20px,1.6vw,22px)/1.25 var(--serif);letter-spacing:-.012em}
+.lu-note{max-width:56ch;margin-top:8px;color:var(--muted);font-size:14px;line-height:1.5;text-wrap:pretty}
+
+/* Time */
+.lu-time{display:grid;grid-template-columns:44px minmax(0,1fr) 7ch;align-items:center;gap:18px;padding-top:8px;font:400 14px/1 var(--mono)}
+.lu-play{border-color:var(--paper);background:var(--paper);color:var(--ink)}
+.lu-play:hover{background:#fff}
+.lu-clock{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lu-scrub{--light:.29;--at:.446;position:relative;height:44px}
+.lu-range{
+  --rail:rgb(255 255 255/.26);--from:calc(9px + (100% - 18px)*var(--light));--to:calc(9px + (100% - 18px)*var(--at));
+  --bar:linear-gradient(90deg,var(--rail) var(--from),var(--amber) var(--from) max(var(--from),var(--to)),var(--rail) 0);
+  -webkit-appearance:none;appearance:none;position:absolute;inset:0;z-index:1;width:100%;height:44px;margin:0;border-radius:4px;background:none;cursor:pointer;touch-action:pan-y}
+.lu-range::-webkit-slider-runnable-track{height:2px;border-radius:2px;background:var(--bar)}
+.lu-range::-moz-range-track{height:2px;border-radius:2px;background:var(--bar)}
+.lu-range::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-8px;border:0;border-radius:50%;background:var(--paper);box-shadow:0 0 0 5px rgb(255 182 91/.22);transition:box-shadow .2s}
+.lu-range::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--paper);box-shadow:0 0 0 5px rgb(255 182 91/.22);transition:box-shadow .2s}
+.lu-range:hover::-webkit-slider-thumb{box-shadow:0 0 0 8px rgb(255 182 91/.28)}
+.lu-range:hover::-moz-range-thumb{box-shadow:0 0 0 8px rgb(255 182 91/.28)}
+.lu-ticks i{position:absolute;top:28px;left:calc(9px + (100% - 18px)*var(--x));width:1px;height:5px;background:rgb(255 255 255/.42);transition:background-color .2s}
+.lu-ticks .is-open{background:var(--amber)}
+.lu-first{position:absolute;top:36px;left:calc(9px + (100% - 18px)*var(--light));color:var(--muted);font-size:11px;white-space:nowrap;transform:translateX(-50%);pointer-events:none}
+
+/* Mountains or smooth */
+.lu-edge{position:relative;display:grid;grid-template-columns:1fr 1fr;align-self:center;justify-self:start;min-width:0;margin:8px 0 0;padding:0;border:1px solid var(--line);border-radius:99px}
+.lu-edge legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lu-edge label{position:relative}
+.lu-edge input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.lu-edge span{display:flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:0 18px;border-radius:99px;color:var(--muted);font-size:15px;line-height:1;transition:background-color .2s,color .2s}
+.lu-edge svg{fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.lu-edge label:hover span{color:var(--paper)}
+.lu-edge :checked+span{background:rgb(255 255 255/.1);color:var(--paper)}
+.lu-edge :checked+span svg{color:var(--amber)}
+.lu-edge :focus-visible+span{outline:2px solid var(--amber);outline-offset:3px}
+
+@media (min-width:900px) and (max-width:1139px){
+  .lu-status{min-height:2.5em}
+}
+
+/* One column. Film, diagram and timeline fit a phone screen together. */
+@media (max-width:899px){
+  .lu{display:flex;flex-direction:column}
+  .lu-lede{align-self:auto;margin-top:14px}
+  .lu-side{display:contents}
+  .lu-film{margin-inline:-20px;padding-top:22px}
+  .lu-film figcaption{padding-inline:20px}
+  .lu-frame{max-width:calc((100svh - 120px)*16/9);margin-inline:auto;border-radius:0}
+  .lu-plate{flex:none}
+  .lu-land{flex:none;height:clamp(190px,52vw,280px);margin-inline:-20px}
+  .lu-time{order:1}
+  .lu-edge{order:2;align-self:stretch;margin-top:20px}
+  .lu-status{order:3;min-height:0;margin-top:24px}
+  .lu-note{order:4}
+}
+@media (max-width:420px){
+  .lu-time{gap:14px}
+}
+
+@media(max-width:420px){.lu-marks button{width:25px;margin-left:-12.5px}}
